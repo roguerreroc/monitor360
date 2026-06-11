@@ -1,0 +1,5 @@
+# Temp files
+prepare_payload.py
+server.js
+.gemini/
+*.log

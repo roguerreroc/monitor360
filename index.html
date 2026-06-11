@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Radar360 — Dashboard ejecutivo de inteligencia petroquímica para Esenttia. TRM, precios petroquímicos, noticias de ICIS, Reuters, EIA y más fuentes especializadas.">
+  <meta name="theme-color" content="#0a0e1a">
+  <title>Radar360 · Inteligencia Petroquímica · Esenttia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0e1a'/><text y='24' x='4' font-size='22'>⚗️</text></svg>">
+</head>
+<body>
+
+<div class="app-shell" role="main">
+
+  <!-- ─── HEADER ──────────────────────────────────────────────── -->
+  <header class="app-header" role="banner">
+    <div class="header-brand">
+      <div class="brand-logo" aria-hidden="true">⚗️</div>
+      <div>
+        <div class="brand-name">Radar360</div>
+        <div class="brand-sub">Esenttia · Inteligencia Petroquímica</div>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="search-input"
+               placeholder="Buscar noticias, compañías, materiales..."
+               aria-label="Buscar noticias" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="live-indicator" title="Estado de conexión">
+        <span class="live-dot" id="live-indicator" aria-hidden="true"></span>
+        <span id="live-status">En vivo</span>
+      </div>
+      <button id="refresh-btn" aria-label="Actualizar dashboard">
+        🔄 Actualizar
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── PRICE TICKER ─────────────────────────────────────── -->
+  <div class="price-ticker" role="marquee" aria-label="TRM y precios de referencia petroquímicos">
+    <div class="ticker-label">📊 TRM &amp; Precios</div>
+    <div class="ticker-track-wrap">
+      <div class="ticker-track" id="ticker-track">
+
+        <!-- TRM USD / COP — dinámico -->
+        <div class="ticker-item ticker-item--trm">
+          <span class="ticker-symbol">🇺🇸 TRM USD/COP</span>
+          <span class="ticker-price" id="trm-usd">Cargando...</span>
+          <span class="ticker-change ticker-flat"><span class="ticker-date" id="trm-usd-date"></span></span>
+        </div>
+
+        <!-- TRM EUR / COP — dinámico -->
+        <div class="ticker-item ticker-item--trm">
+          <span class="ticker-symbol">🇪🇺 EUR/COP</span>
+          <span class="ticker-price" id="trm-eur">Cargando...</span>
+          <span class="ticker-change ticker-flat"><span class="ticker-date" id="trm-eur-date"></span></span>
+        </div>
+
+        <div class="ticker-sep" aria-hidden="true">│</div>
+
+        <!-- Precios petroquímicos de referencia -->
+        <div class="ticker-item">
+          <span class="ticker-symbol">PP Homo Asia</span>
+          <span class="ticker-price">~$920/t</span>
+          <span class="ticker-change ticker-flat">CFR Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">PP Copol. LATAM</span>
+          <span class="ticker-price">~$980/t</span>
+          <span class="ticker-change ticker-flat">CFR Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">Nafta Europa</span>
+          <span class="ticker-price">~$650/t</span>
+          <span class="ticker-change ticker-flat">NWE Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">Propileno SE Asia</span>
+          <span class="ticker-price">~$780/t</span>
+          <span class="ticker-change ticker-flat">CFR Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">Etileno NWE</span>
+          <span class="ticker-price">~$680/t</span>
+          <span class="ticker-change ticker-flat">Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">Brent Crude</span>
+          <span class="ticker-price">~$82/bbl</span>
+          <span class="ticker-change ticker-flat">EIA Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">WTI Crude</span>
+          <span class="ticker-price">~$78/bbl</span>
+          <span class="ticker-change ticker-flat">EIA Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">PE LDPE Film</span>
+          <span class="ticker-price">~$1050/t</span>
+          <span class="ticker-change ticker-flat">Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">PVC Doméstico</span>
+          <span class="ticker-price">~$760/t</span>
+          <span class="ticker-change ticker-flat">Ref.</span>
+        </div>
+
+        <!-- Duplicado para scroll continuo -->
+        <div class="ticker-item ticker-item--trm">
+          <span class="ticker-symbol">🇺🇸 TRM USD/COP</span>
+          <span class="ticker-price" id="trm-usd-2">—</span>
+          <span class="ticker-change ticker-flat"></span>
+        </div>
+        <div class="ticker-item ticker-item--trm">
+          <span class="ticker-symbol">🇪🇺 EUR/COP</span>
+          <span class="ticker-price" id="trm-eur-2">—</span>
+          <span class="ticker-change ticker-flat"></span>
+        </div>
+        <div class="ticker-sep" aria-hidden="true">│</div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">PP Homo Asia</span>
+          <span class="ticker-price">~$920/t</span>
+          <span class="ticker-change ticker-flat">CFR Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">PP Copol. LATAM</span>
+          <span class="ticker-price">~$980/t</span>
+          <span class="ticker-change ticker-flat">CFR Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">Nafta Europa</span>
+          <span class="ticker-price">~$650/t</span>
+          <span class="ticker-change ticker-flat">NWE Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">Propileno SE Asia</span>
+          <span class="ticker-price">~$780/t</span>
+          <span class="ticker-change ticker-flat">CFR Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">Etileno NWE</span>
+          <span class="ticker-price">~$680/t</span>
+          <span class="ticker-change ticker-flat">Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">Brent Crude</span>
+          <span class="ticker-price">~$82/bbl</span>
+          <span class="ticker-change ticker-flat">EIA Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">WTI Crude</span>
+          <span class="ticker-price">~$78/bbl</span>
+          <span class="ticker-change ticker-flat">EIA Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">PE LDPE Film</span>
+          <span class="ticker-price">~$1050/t</span>
+          <span class="ticker-change ticker-flat">Ref.</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-symbol">PVC Doméstico</span>
+          <span class="ticker-price">~$760/t</span>
+          <span class="ticker-change ticker-flat">Ref.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── KPI BAR ──────────────────────────────────────────── -->
+  <div class="kpi-bar" role="region" aria-label="Indicadores del dashboard">
+    <div id="kpi-strip" aria-live="polite">
+      <div class="kpi-item">
+        <span class="kpi-value">—</span>
+        <span class="kpi-label">Artículos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── NAV TABS ─────────────────────────────────────────── -->
+  <nav class="app-nav" role="navigation" aria-label="Filtro por categoría">
+    <div id="category-tabs" role="tablist" aria-label="Categorías de noticias">
+      <!-- Poblado por JS -->
+    </div>
+  </nav>
+
+  <!-- ─── MAIN NEWS GRID ───────────────────────────────────── -->
+  <main class="app-main" role="region" aria-label="Noticias petroquímicas">
+    <div id="news-grid" role="feed" aria-label="Feed de noticias" aria-live="polite" aria-busy="true">
+      <!-- Cards renderizadas por JS -->
+    </div>
+  </main>
+
+  <!-- ─── SIDEBAR ──────────────────────────────────────────── -->
+  <aside class="app-sidebar" role="complementary" aria-label="Panel de control">
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-title">🕐 Última Actualización</h2>
+      <div class="last-update-box">
+        <span class="last-update-icon">📅</span>
+        <div class="last-update-info">
+          <span class="last-update-label">Actualizado</span>
+          <span id="last-update">—</span>
+        </div>
+      </div>
+      <p class="sidebar-note">Auto-refresh diario 7:00 AM. Noticias filtradas a últimos 8 días.</p>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-title">📡 Estado de Fuentes</h2>
+      <div id="source-status" aria-live="polite">
+        <div class="source-row">
+          <span class="source-icon">⏳</span>
+          <span class="source-name">Consultando fuentes...</span>
+          <span class="source-count">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-title">🗺️ Cobertura de Fuentes</h2>
+      <div class="coverage-grid">
+        <div class="coverage-item"><span style="color:var(--cyan)">⚗️</span> PlasticsToday · Google News PP</div>
+        <div class="coverage-item"><span style="color:var(--amber)">📈</span> EIA · Argus/Platts · Reuters (vía GNews)</div>
+        <div class="coverage-item"><span style="color:#ffd700">🇨🇴</span> Ecopetrol · MinCIT · DANE (vía GNews)</div>
+        <div class="coverage-item"><span style="color:var(--purple)">🏭</span> ANDI · CEFIC · Plastics Europe</div>
+        <div class="coverage-item"><span style="color:var(--green)">🎯</span> Braskem · Alpek · Orbia · Dow</div>
+        <div class="coverage-item"><span style="color:var(--orange)">⚡</span> EIA RSS · OPEP · Reuters Energy</div>
+        <div class="coverage-item"><span style="color:#4ade80">♻️</span> MinAmbiente · ANLA · Economía Circular</div>
+      </div>
+    </section>
+
+    <section class="sidebar-section">
+      <div class="about-card">
+        <div class="about-title">⚗️ Radar360 v2</div>
+        <p>Dashboard ejecutivo de inteligencia petroquímica para Esenttia. Agrega noticias de <strong>25+ fuentes</strong> con TRM en tiempo real y filtro de 8 días.</p>
+        <p class="about-note">Keywords: polipropileno, propileno, nafta, Colombia, LATAM, Braskem, Ecopetrol, economía circular.</p>
+      </div>
+    </section>
+
+  </aside>
+
+</div>
+
+<div id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script type="module" src="js/app.js"></script>
+
+<!-- Sincronizar duplicados TRM en el ticker -->
+<script>
+  const syncTRM = () => {
+    const ids = [['trm-usd','trm-usd-2'], ['trm-eur','trm-eur-2']];
+    ids.forEach(([src,dst]) => {
+      const s = document.getElementById(src);
+      const d = document.getElementById(dst);
+      if (s && d && s.textContent !== 'Cargando...') d.textContent = s.textContent;
+    });
+  };
+  setInterval(syncTRM, 3000);
+</script>
+
+</body>
+</html>
